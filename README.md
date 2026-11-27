@@ -16,6 +16,19 @@
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/LAN.list
   ```
 
+### 抖音与字节跳动精细化直连规则（`Douyin.list`）
+
+- **作用**：将抖音、今日头条、西瓜视频及字节跳动系图文/视频 CDN、核心接口与火山引擎 HTTPDNS 流量设为直连，重点解决挂代理后图片模糊、封面/评论加载不出的问题。
+- **包含内容**：
+  - 4 条核心关键词（`douyin`、`byted`、`toutiao`、`ixigua`，无误杀）；
+  - 23 条图文 / 视频 / 对象存储 CDN 域名后缀；
+  - 10 条核心接口 / 火山引擎 / HTTPDNS 调度域名后缀；
+  - 3 条字节核心 IP 段（兜底 HTTPDNS 纯 IP 请求，均附带 `no-resolve`）。
+- **规则订阅链接（Raw，策略选 `DIRECT`）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Douyin.list
+  ```
+
 ## 使用方法
 
 1. 打开 iOS 上的 **Loon** → 底部 **配置** → **分流** → **规则** → 右上角 `+`。

@@ -1,0 +1,52 @@
+# 名称：抖音与字节跳动精细化直连规则（Douyin）
+# 说明：涵盖字节系核心关键词、图文/视频/对象存储 CDN、火山引擎/HTTPDNS 接口及核心 IP 段（附带 no-resolve）
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 DIRECT（直连）
+
+# === 1. 核心关键词（无误杀） ===
+DOMAIN-KEYWORD,douyin
+DOMAIN-KEYWORD,byted
+DOMAIN-KEYWORD,toutiao
+DOMAIN-KEYWORD,ixigua
+
+# === 2. 图文 / 视频 / 对象存储 CDN（重点解决图片模糊加载不出） ===
+DOMAIN-SUFFIX,byteimg.com
+DOMAIN-SUFFIX,bytemaimg.com
+DOMAIN-SUFFIX,byteacctimg.com
+DOMAIN-SUFFIX,bytetos.com
+DOMAIN-SUFFIX,byteeffecttos.com
+DOMAIN-SUFFIX,bytecdn.cn
+DOMAIN-SUFFIX,bytecdntp.com
+DOMAIN-SUFFIX,bytefcdnrd.com
+DOMAIN-SUFFIX,bytevod.com
+DOMAIN-SUFFIX,bytegoofy.com
+DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-SUFFIX,bytehwm.com
+DOMAIN-SUFFIX,bytescm.com
+DOMAIN-SUFFIX,volccdn.com
+DOMAIN-SUFFIX,volcvideo.com
+DOMAIN-SUFFIX,volcimagex.com
+DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,bdxiguaimg.com
+DOMAIN-SUFFIX,bdxiguastatic.com
+DOMAIN-SUFFIX,zjcdn.com
+DOMAIN-SUFFIX,zjbyte.com
+DOMAIN-SUFFIX,pstatp.com
+DOMAIN-SUFFIX,fcdn.cn
+
+# === 3. 核心接口 / 火山引擎 / HTTPDNS 调度 ===
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,amemv.com
+DOMAIN-SUFFIX,zijieapi.com
+DOMAIN-SUFFIX,bdurl.net
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,volcengineapi.com
+DOMAIN-SUFFIX,vegslb.com
+DOMAIN-SUFFIX,ecombdapi.com
+DOMAIN-SUFFIX,ugsdk.cn
+DOMAIN-SUFFIX,feelgood.cn
+
+# === 4. 字节核心 IP 段（兜底 HTTPDNS 纯 IP 请求） ===
+IP-CIDR,180.184.0.0/15,no-resolve
+IP-CIDR,111.225.0.0/16,no-resolve
+IP-CIDR,110.242.68.0/24,no-resolve
