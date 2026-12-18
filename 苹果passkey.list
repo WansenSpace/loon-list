@@ -1,0 +1,20 @@
+# 名称：苹果通行密钥精细化直连规则（Passkey）
+# 说明：解决 iOS 开启美国等高延迟代理后，使用通行密钥（Passkey）验证卡顿、长时间显示“正在连接”或超时失败的问题
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 DIRECT（直连），并务必置顶于代理规则之前
+# 注意：
+#   1. iOS 版 Loon 不支持按进程名（PROCESS-NAME）分流，本规则仅精准匹配通行密钥相关域名，不泛匹配 apple.com / icloud.com
+#   2. 请勿对下方域名开启 MITM 解密，否则会破坏 caBLE 端到端加密隧道握手
+
+# === 1. 跨设备通行密钥中继隧道（caBLE / Hybrid，解决扫码后卡在“正在连接”） ===
+DOMAIN,cable.auth.com
+
+# Google/Android 跨设备中继隧道（国内网络直连可能不通，仅在跨安卓/部分 Chrome 场景且确认可直连时取消注释）
+# DOMAIN,cable.ua5v.com
+
+# === 2. 应用与网站关联域名校验（Associated Domains / AASA） ===
+DOMAIN,app-site-association.cdn-apple.com
+DOMAIN,app-site-association.networking.apple
+
+# === 3. 已配对设备免扫码推送唤醒（APNs，不影响代理 IP） ===
+DOMAIN-SUFFIX,push.apple.com
