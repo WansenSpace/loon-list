@@ -1,0 +1,34 @@
+# 名称：Apple Siri 与 Apple Intelligence 精准分流规则（Apple_Siri_AI）
+# 说明：
+#   1. 仅将 Siri 语音/听写、Spotlight 建议、Apple Intelligence 与私有云计算（PCC）及 Siri ChatGPT 扩展精准分流至美国专线（MainProxy）；
+#   2. 严格排除 Apple PassKey（由 Apple_Passkey.plugin 独立直连）、App Store 下载（iosapps.itunes.apple.com 等）及云上贵州（icloud.com.cn）；
+#   3. 在 [Remote Rule] 中排在 Google.list 之后、ChinaMax.lsr 之前，确保 api.smoot.apple.cn 不会被 ChinaMax.lsr 的 .cn 截流回国内。
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 MainProxy，并置于 ChinaMax.lsr 之前
+
+# === 1. Siri 语音 / 听写 / Spotlight 智能建议（含捞回 .cn 跳转域） ===
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,smoot.apple.cn
+DOMAIN-SUFFIX,siri.apple.com
+
+# === 2. Apple Intelligence / 私有云计算（Private Cloud Compute, PCC）中继 ===
+DOMAIN,apple-intelligence.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN,apple-relay-ohttp.apple.com
+
+# === 3. Siri / Apple 地区识别与海外定位建议（不含国内高德定位 *-cn-ssl.ls.apple.com） ===
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,gsp-ssl.ls.apple.com
+DOMAIN,gspe79-ssl.ls.apple.com
+DOMAIN,gs-loc.apple.com
+DOMAIN,configuration-carry.ls.apple.com
+
+# === 4. Apple Intelligence 集成 ChatGPT / OpenAI 扩展 ===
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com

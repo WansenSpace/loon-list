@@ -1,0 +1,9 @@
+# 名称：中国大陆 GeoIP 兜底直连规则（GeoIP_CN）
+# 说明：
+#   1. 替代 Loon 本地 [Rule] 中的 GEOIP,CN,DIRECT；
+#   2. 因 Loon 本地 [Rule] 非域名规则优先级高于所有 [Plugin]，放本地会压死全部插件的国内 IP 拦截（HTTPDNS）与国内 QUIC 拦截；
+#   3. 将本规则挂在 [Remote Rule] 最末位（ChinaMax.lsr 之后、FINAL 之前）并指向 DIRECT，既 100% 释放所有插件拦截能力，又完整保留国内 CDN 域名（如 App Store 下载）满速直连。
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 DIRECT，并置于 [Remote Rule] 最末位（ChinaMax.lsr 之后）
+
+GEOIP,CN

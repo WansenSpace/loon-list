@@ -3,11 +3,26 @@
 # 仓库：https://github.com/WansenSpace/loon-list
 # 用法：在 Loon 分流规则中引用本文件，策略选择 DIRECT（直连）
 
-# === 1. 核心关键词（无误杀） ===
+# === 1. 核心关键词与国内字节主域（精准拆解，避免误伤 TikTok 的 ibytedtos.com / bytedapm.com） ===
 DOMAIN-KEYWORD,douyin
-DOMAIN-KEYWORD,byted
 DOMAIN-KEYWORD,toutiao
 DOMAIN-KEYWORD,ixigua
+DOMAIN-SUFFIX,bytedance.com
+DOMAIN-SUFFIX,bytedance.net
+DOMAIN-SUFFIX,bytedance.org
+DOMAIN-SUFFIX,bytedance.cn
+DOMAIN-SUFFIX,bytedanceapi.com
+DOMAIN-SUFFIX,bytedns.net
+DOMAIN-SUFFIX,bytedns1.com
+DOMAIN-SUFFIX,bytednsdoc.com
+DOMAIN-SUFFIX,bytedcdn.com
+DOMAIN-SUFFIX,byted-static.com
+DOMAIN-SUFFIX,bytedstatic.com
+DOMAIN-SUFFIX,bytedeffect.com
+DOMAIN-SUFFIX,bytedgame.com
+DOMAIN-SUFFIX,bytedlab.com
+DOMAIN-SUFFIX,bytedmail.com
+DOMAIN-SUFFIX,bytedorg.com
 
 # === 2. 图文 / 视频 / 对象存储 CDN（重点解决图片模糊加载不出） ===
 DOMAIN-SUFFIX,byteimg.com

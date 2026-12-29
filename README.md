@@ -8,7 +8,7 @@
 
 - **作用**：将路由器管理页、局域网/内网穿透域名（`.local`、`.lan`、`home.arpa`、Tailscale `ts.net`、`plex.direct` 等）、内网反向解析及私有 IPv4/IPv6 网段设为直连。
 - **优化点**：
-  - 合并/去重重复的 `DOMAIN` 与 `DOMAIN-SUFFIX` 条目（原 153 条精简为 150 条，并补充 `falogin.cn`、`melogin.cn` 常见路由器管理域名）；
+  - 合并/去重重复的 `DOMAIN` 与 `DOMAIN-SUFFIX` 条目（150 条，含 `falogin.cn`、`melogin.cn` 常见路由器管理域名）；
   - 为全部 18 条 `IP-CIDR` / `IP-CIDR6` 添加 `no-resolve`，避免对外部域名触发多余的本地 DNS 解析；
   - 顶部预留「自定义局域网域名」区块，方便后续随时添加 NAS / 路由器 / 自建服务。
 - **规则订阅链接（Raw，策略选 `DIRECT`）**：
@@ -18,9 +18,9 @@
 
 ### 抖音与字节跳动精细化直连规则（`Douyin.list`）
 
-- **作用**：专门解决开启代理后（即使抖音基础域名已直连），**搜索页下方的推荐关键词与热搜不显示**，以及**点击抖音图文时提示“需要刷新”或直接报错不显示**的问题。
+- **作用**：专门解决开启代理后抖音搜索推荐词/热搜不显示、点击图文提示刷新或报错的问题；已精准拆解 `byted` 关键词为国内字节后缀，**零误伤 TikTok（`ibytedtos.com` / `bytedapm.com`）**。
 - **包含内容**：
-  - 4 条核心关键词（`douyin`、`byted`、`toutiao`、`ixigua`，无误杀）；
+  - 3 条核心关键词（`douyin`、`toutiao`、`ixigua`）+ 16 条国内字节主域后缀；
   - 23 条图文 / 视频 / 对象存储 CDN 域名后缀；
   - 10 条核心接口 / 火山引擎 / HTTPDNS 调度域名后缀；
   - 3 条字节核心 IP 段（兜底 HTTPDNS 纯 IP 请求，均附带 `no-resolve`）。
@@ -31,16 +31,33 @@
 
 ### Google 全系纯域名分流规则（`Google.list`）
 
-- **作用**：统一归口 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名，避免零散落入 `Final` 兜底策略。
+- **作用**：统一归口 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Chromium Passkey 中继（`cable.ua5v.com`）、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名，避免零散落入 `Final` 兜底策略。
 - **设计要点**：
   - 纯域名规则（不含 `IP-CIDR` / `IP-ASN` / `STUN` / `QUIC`），且排除 YouTube 专属域名；
-  - 在 `[Remote Rule]` 中排在 `YouTube.lsr` 之后、`ChinaMax.lsr` 之前，与顶部去广告插件、`Antigravity 5G` 插件及 `YouTube.lsr` 100% 零冲突。
+  - 在 `[Remote Rule]` 中排在 `YouTube.lsr` 之后、`Apple_Siri_AI.list` / `ChinaMax.lsr` 之前，与顶部去广告插件、`Antigravity 5G` 插件及 `YouTube.lsr` 100% 零冲突。
 - **规则订阅链接（Raw，策略选 `MainProxy`）**：
   ```
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Google.list
   ```
 
+### Apple Siri 与 Apple Intelligence 精准分流规则（`Apple_Siri_AI.list`）
+
+- **作用**：仅将 Siri 语音/听写（`guzzoni.apple.com`）、Spotlight 智能建议（`smoot.apple.com` / `smoot.apple.cn`）、Apple Intelligence 私有云计算（PCC）中继及 Siri ChatGPT 扩展精准送往美国专线（`MainProxy`），**绝不影响** Apple PassKey 直连、App Store 国内高速下载与云上贵州。
+- **排序要求**：在 `[Remote Rule]` 中排在 `ChinaMax.lsr` 之前，确保 `api.smoot.apple.cn` 不会被 `.cn` 截流回国内。
+- **规则订阅链接（Raw，策略选 `MainProxy`）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Apple_Siri_AI.list
+  ```
+
+### 中国大陆 GeoIP 兜底直连规则（`GeoIP_CN.list`）
+
+- **作用**：替代 Loon 本地 `[Rule]` 中的 `GEOIP,CN,DIRECT`。将其置于 `[Remote Rule]` 最末位（`ChinaMax.lsr` 之后、`FINAL` 之前）并指向 `DIRECT`，既避免本地 `GEOIP,CN` 压死所有插件的国内 IP（HTTPDNS）与国内 QUIC 拦截规则，又完整保留 App Store 等国内 CDN 域名满速直连。
+- **规则订阅链接（Raw，策略选 `DIRECT`，排最末位）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/GeoIP_CN.list
+  ```
+
 ## 使用方法
 
 1. 打开 iOS 上的 **Loon** → 底部 **配置** → **分流** → **规则** → 右上角 `+`。
-2. 选择 **远程规则**，粘贴上面的 Raw 链接，策略选择 **`DIRECT`**（直连）并保存。
+2. 选择 **远程规则**，粘贴上面的 Raw 链接，按各规则说明选择对应策略并调整顺序后保存。
