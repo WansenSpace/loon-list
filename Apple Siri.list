@@ -1,4 +1,4 @@
-# 名称：Apple Siri 与 Apple Intelligence 精准分流规则（Apple_Siri_AI）
+# 名称：Apple Siri 与 Apple Intelligence 精准分流规则（Apple Siri）
 # 说明：
 #   1. 仅将 Siri 语音/听写、Spotlight 建议、Apple Intelligence 与私有云计算（PCC）及 Siri ChatGPT 扩展精准分流至美国专线（MainProxy）；
 #   2. 严格排除 Apple PassKey（由 Apple_Passkey.plugin 独立直连）、App Store 下载（iosapps.itunes.apple.com 等）及云上贵州（icloud.com.cn）；

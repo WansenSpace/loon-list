@@ -34,19 +34,19 @@
 - **作用**：统一归口 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Chromium Passkey 中继（`cable.ua5v.com`）、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名，避免零散落入 `Final` 兜底策略。
 - **设计要点**：
   - 纯域名规则（不含 `IP-CIDR` / `IP-ASN` / `STUN` / `QUIC`），且排除 YouTube 专属域名；
-  - 在 `[Remote Rule]` 中排在 `YouTube.lsr` 之后、`Apple_Siri_AI.list` / `ChinaMax.lsr` 之前，与顶部去广告插件、`Antigravity 5G` 插件及 `YouTube.lsr` 100% 零冲突。
+  - 在 `[Remote Rule]` 中排在 `YouTube.lsr` 之后、`Apple Siri.list` / `ChinaMax.lsr` 之前，与顶部去广告插件、`Antigravity 5G` 插件及 `YouTube.lsr` 100% 零冲突。
 - **规则订阅链接（Raw，策略选 `MainProxy`）**：
   ```
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Google.list
   ```
 
-### Apple Siri 与 Apple Intelligence 精准分流规则（`Apple_Siri_AI.list`）
+### Apple Siri 与 Apple Intelligence 精准分流规则（`Apple Siri.list`）
 
 - **作用**：仅将 Siri 语音/听写（`guzzoni.apple.com`）、Spotlight 智能建议（`smoot.apple.com` / `smoot.apple.cn`）、Apple Intelligence 私有云计算（PCC）中继及 Siri ChatGPT 扩展精准送往美国专线（`MainProxy`），**绝不影响** Apple PassKey 直连、App Store 国内高速下载与云上贵州。
 - **排序要求**：在 `[Remote Rule]` 中排在 `ChinaMax.lsr` 之前，确保 `api.smoot.apple.cn` 不会被 `.cn` 截流回国内。
 - **规则订阅链接（Raw，策略选 `MainProxy`）**：
   ```
-  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Apple_Siri_AI.list
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Apple%20Siri.list
   ```
 
 ### 中国大陆 GeoIP 兜底直连规则（`GeoIP_CN.list`）
