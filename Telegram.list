@@ -1,0 +1,65 @@
+# 名称：Telegram 全系精准分流规则（Telegram）
+# 说明：
+#   1. 完整覆盖 Telegram 官方主域、短链、网页版、媒体 CDN、Telegraph、MiniApp、Fragment 及 TON 钱包生态；
+#   2. 覆盖 Swiftgram / iMe / Nicegram 第三方客户端全后缀（已将原规则单域名升级为完整后缀，不含已弃用客户端）；
+#   3. 补全全部 Telegram 官方 IPv4 / IPv6 网段与 5 大官方 ASN（全部附带 no-resolve，零多余 DNS 解析，原生适配双栈 IPv6）；
+#   4. 与「Telegram重定向V1（[Plugin]）」完全解耦、零冲突。
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件（可保留原标签名 Telegram.lsr），策略选择 Telegram
+
+# === 1. Telegram 官方主域 / 短链 / 媒体 CDN / 网页版与生态 ===
+DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,telegram.me
+DOMAIN-SUFFIX,telegram.dog
+DOMAIN-SUFFIX,telegram.space
+DOMAIN-SUFFIX,t.me
+DOMAIN-SUFFIX,tx.me
+DOMAIN-SUFFIX,tg.dev
+DOMAIN-SUFFIX,tdesktop.com
+DOMAIN-SUFFIX,telegramdownload.com
+DOMAIN-SUFFIX,cdn-telegram.org
+DOMAIN-SUFFIX,telegram-cdn.org
+DOMAIN-SUFFIX,telegra.ph
+DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,graph.org
+DOMAIN-SUFFIX,telesco.pe
+DOMAIN-SUFFIX,comments.app
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,stel.com
+DOMAIN-SUFFIX,mbrx.app
+DOMAIN-SUFFIX,telega.one
+DOMAIN-SUFFIX,usercontent.dev
+DOMAIN-SUFFIX,fragment.com
+DOMAIN-SUFFIX,ton.org
+DOMAIN-SUFFIX,tonapi.io
+DOMAIN-SUFFIX,toncenter.com
+
+# === 2. 第三方主流客户端（全后缀覆盖） ===
+DOMAIN-SUFFIX,swiftgram.app
+DOMAIN-SUFFIX,imem.app
+DOMAIN-KEYWORD,nicegram
+
+# === 3. Telegram 官方 IPv4 网段（no-resolve） ===
+IP-CIDR,5.28.192.0/18,no-resolve
+IP-CIDR,91.105.192.0/23,no-resolve
+IP-CIDR,91.108.0.0/16,no-resolve
+IP-CIDR,95.161.64.0/20,no-resolve
+IP-CIDR,109.239.140.0/24,no-resolve
+IP-CIDR,139.59.210.98/32,no-resolve
+IP-CIDR,149.154.160.0/20,no-resolve
+IP-CIDR,185.76.151.0/24,no-resolve
+IP-CIDR,196.55.216.167/32,no-resolve
+
+# === 4. Telegram 官方 IPv6 网段（双栈适配，no-resolve） ===
+IP-CIDR6,2001:67c:4e8::/48,no-resolve
+IP-CIDR6,2001:b28:f23c::/47,no-resolve
+IP-CIDR6,2001:b28:f23f::/48,no-resolve
+IP-CIDR6,2a0a:f280::/29,no-resolve
+
+# === 5. Telegram 官方 5 大自治域 ASN 兜底（no-resolve） ===
+IP-ASN,44907,no-resolve
+IP-ASN,59930,no-resolve
+IP-ASN,62014,no-resolve
+IP-ASN,62041,no-resolve
+IP-ASN,211157,no-resolve

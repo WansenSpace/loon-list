@@ -29,6 +29,14 @@
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Douyin.list
   ```
 
+### Telegram 全系精准分流规则（`Telegram.list`）
+
+- **作用**：完整覆盖 Telegram 官方主域、短链、媒体 CDN、Telegraph、Fragment、TON 生态、Swiftgram/iMe/Nicegram 全后缀，以及全部官方 IPv4 / IPv6 网段与 5 大 ASN（全部 `no-resolve`），替代第三方 `Telegram.lsr`，消除子域与新生态域漏入 `Final` 兜底策略。
+- **规则订阅链接（Raw，策略选 `Telegram`，可保留原标签名 `Telegram.lsr`）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Telegram.list
+  ```
+
 ### Google 全系纯域名分流规则（`Google.list`）
 
 - **作用**：统一归口 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Chromium Passkey 中继（`cable.ua5v.com`）、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名，避免零散落入 `Final` 兜底策略。
