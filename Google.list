@@ -1,0 +1,68 @@
+# 名称：Google 全系纯域名分流规则（Google）
+# 说明：
+#   1. 覆盖 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名；
+#   2. 纯域名规则（不含 IP-CIDR / IP-ASN / STUN / QUIC），且不包含 YouTube 专属域名（youtube.com / youtu.be / googlevideo.com / ytimg.com）；
+#   3. 专为与「Antigravity 5G 插件（[Plugin]）」「去广告插件（[Plugin]）」「YouTube.lsr（[Remote Rule]）」共存而设计：
+#      - 顶部去广告插件与 Antigravity 5G 插件优先匹配（互不干扰）；
+#      - 本规则在 [Remote Rule] 中排在 YouTube.lsr 之后、ChinaMax.lsr 之前，策略指向 MainProxy（🇺🇸 DD49-EB2中转）。
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 MainProxy，并置于 YouTube.lsr 之后、ChinaMax.lsr 之前
+
+# === 1. Google 主域 / Gmail / 搜索 / Workspace ===
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,google.com.hk
+DOMAIN-SUFFIX,google.com.tw
+DOMAIN-SUFFIX,google.co.jp
+DOMAIN-SUFFIX,google.co.uk
+DOMAIN-SUFFIX,google.cn
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,googlemail.com
+DOMAIN-SUFFIX,google
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,goo.gl
+DOMAIN-SUFFIX,g.page
+DOMAIN-SUFFIX,google.dev
+DOMAIN-SUFFIX,googleblog.com
+DOMAIN-SUFFIX,googleearth.com
+DOMAIN-SUFFIX,googlemaps.com
+DOMAIN-SUFFIX,googlesource.com
+DOMAIN-SUFFIX,googlezip.net
+DOMAIN-SUFFIX,withgoogle.com
+DOMAIN-SUFFIX,abc.xyz
+
+# === 2. Google API / 静态资源 / 媒体 CDN / 证书与验证码（含 Firebase 推送与校验接口） ===
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-SUFFIX,googleapis.cn
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,gstatic.cn
+DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,ggpht.com
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+DOMAIN-SUFFIX,gvt3.com
+DOMAIN-SUFFIX,1e100.net
+DOMAIN-SUFFIX,pki.goog
+DOMAIN-SUFFIX,recaptcha.net
+
+# === 3. Google AI / Cloud / Firebase / Chrome / Android / 开发者生态 ===
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,chrome.com
+DOMAIN-SUFFIX,chromium.org
+DOMAIN-SUFFIX,android.com
+DOMAIN-SUFFIX,appspot.com
+DOMAIN-SUFFIX,cloudfunctions.net
+DOMAIN-SUFFIX,firebase.com
+DOMAIN-SUFFIX,firebaseapp.com
+DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,web.app
+DOMAIN-SUFFIX,blogger.com
+DOMAIN-SUFFIX,blogspot.com
+DOMAIN-SUFFIX,feedburner.com
+DOMAIN-SUFFIX,tensorflow.org
+DOMAIN-SUFFIX,golang.org
+DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,dart.dev
+DOMAIN-SUFFIX,flutter.dev
+DOMAIN-SUFFIX,kaggle.com
+DOMAIN-SUFFIX,waze.com
+DOMAIN-SUFFIX,waymo.com

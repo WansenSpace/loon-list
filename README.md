@@ -29,6 +29,17 @@
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Douyin.list
   ```
 
+### Google 全系纯域名分流规则（`Google.list`）
+
+- **作用**：统一归口 Gmail、Google 搜索、Workspace、Firebase 推送/校验、Google API / 静态资源 / AI / Cloud / Chrome / Android 等全系域名，避免零散落入 `Final` 兜底策略。
+- **设计要点**：
+  - 纯域名规则（不含 `IP-CIDR` / `IP-ASN` / `STUN` / `QUIC`），且排除 YouTube 专属域名；
+  - 在 `[Remote Rule]` 中排在 `YouTube.lsr` 之后、`ChinaMax.lsr` 之前，与顶部去广告插件、`Antigravity 5G` 插件及 `YouTube.lsr` 100% 零冲突。
+- **规则订阅链接（Raw，策略选 `MainProxy`）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Google.list
+  ```
+
 ## 使用方法
 
 1. 打开 iOS 上的 **Loon** → 底部 **配置** → **分流** → **规则** → 右上角 `+`。
