@@ -30,7 +30,8 @@ DOMAIN-SUFFIX,googlezip.net
 DOMAIN-SUFFIX,withgoogle.com
 DOMAIN-SUFFIX,abc.xyz
 
-# === 2. Google API / 静态资源 / 媒体 CDN / 证书与验证码（含 Firebase 推送与校验接口） ===
+# === 2. Google API / 静态资源 / 媒体 CDN / 证书与验证码（含 Firebase 推送与 Chromium Passkey 中继） ===
+DOMAIN,cable.ua5v.com
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleapis.cn
 DOMAIN-SUFFIX,gstatic.com
