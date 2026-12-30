@@ -18,20 +18,28 @@
 
 ### 抖音与字节跳动精细化直连规则（`Douyin.list`）
 
-- **作用**：专门解决开启代理后抖音搜索推荐词/热搜不显示、点击图文提示刷新或报错的问题；已精准拆解 `byted` 关键词为国内字节后缀，**零误伤 TikTok（`ibytedtos.com` / `bytedapm.com`）**。
-- **包含内容**：
+- **作用**：专门解决开启代理后抖音搜索推荐词/热搜不显示、点击图文提示刷新或报错的问题；已精准拆解 `byted` 关键词为国内字节后缀，与 `TikTok.list` **100% 物理隔离零串台**。
+- **包含内容（共 58 条）**：
   - 3 条核心关键词（`douyin`、`toutiao`、`ixigua`）+ 16 条国内字节主域后缀；
-  - 23 条图文 / 视频 / 对象存储 CDN 域名后缀；
-  - 10 条核心接口 / 火山引擎 / HTTPDNS 调度域名后缀；
+  - 25 条图文 / 视频 / 静态 / 对象存储 CDN 域名后缀（含 `ecombdstatic.com`、`bytegecko-cdn.com`）；
+  - 11 条核心接口 / 火山引擎 / HTTPDNS 调度域名后缀（含 `ndcpp.com`）；
   - 3 条字节核心 IP 段（兜底 HTTPDNS 纯 IP 请求，均附带 `no-resolve`）。
 - **规则订阅链接（Raw，策略选 `DIRECT`）**：
   ```
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Douyin.list
   ```
 
+### TikTok 与字节海外生态精准分流规则（`TikTok.list`）
+
+- **作用**：替代仅 35 条且串台混入国内 `snssdk.com` 的第三方 `TikTok.lsr`，与 `Douyin.list` **零交集隔离**；补全海外效应 CDN（`byteeffecttos-g.com`、`pitaya-clientai.com`）、美欧合规域（`tiktokv.eu`、`tiktokw.us/eu`）、静态与直播 CDN（`ttwstatic.com`、`ttlivecdn.com`）及字节海外全系后缀（共 52 条；后台偷跑的 `tiktok-minis.us/.com` 小游戏由 `General_AdBlock_Supplement.plugin` 高优拦截）。
+- **规则订阅链接（Raw，策略选 `Tiktok`，排 #7 位）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/TikTok.list
+  ```
+
 ### Telegram 全系精准分流规则（`Telegram.list`）
 
-- **作用**：完整覆盖 Telegram 官方主域、短链、媒体 CDN、Telegraph、Fragment、TON 生态、Swiftgram/iMe/Nicegram 全后缀，以及全部官方 IPv4 / IPv6 网段与 5 大 ASN（全部 `no-resolve`），替代第三方 `Telegram.lsr`，消除子域与新生态域漏入 `Final` 兜底策略。
+- **作用**：完整覆盖 Telegram 官方主域、短链、媒体 CDN、Telegraph、Fragment、TON 生态、Swiftgram/iMe/Nicegram/Turrit（`iturrit.com`）全后缀，以及全部官方 IPv4 / IPv6 网段与 5 大 ASN（共 48 条，全部 `no-resolve`），替代第三方 `Telegram.lsr`，消除子域与客户端域漏入 `Final` 兜底策略。
 - **规则订阅链接（Raw，策略选 `Telegram`，可保留原标签名 `Telegram.lsr`）**：
   ```
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Telegram.list

@@ -36,12 +36,14 @@ DOMAIN-SUFFIX,bytefcdnrd.com
 DOMAIN-SUFFIX,bytevod.com
 DOMAIN-SUFFIX,bytegoofy.com
 DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-SUFFIX,bytegecko-cdn.com
 DOMAIN-SUFFIX,bytehwm.com
 DOMAIN-SUFFIX,bytescm.com
 DOMAIN-SUFFIX,volccdn.com
 DOMAIN-SUFFIX,volcvideo.com
 DOMAIN-SUFFIX,volcimagex.com
 DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,ecombdstatic.com
 DOMAIN-SUFFIX,bdxiguaimg.com
 DOMAIN-SUFFIX,bdxiguastatic.com
 DOMAIN-SUFFIX,zjcdn.com
@@ -60,6 +62,7 @@ DOMAIN-SUFFIX,vegslb.com
 DOMAIN-SUFFIX,ecombdapi.com
 DOMAIN-SUFFIX,ugsdk.cn
 DOMAIN-SUFFIX,feelgood.cn
+DOMAIN-SUFFIX,ndcpp.com
 
 # === 4. 字节核心 IP 段（兜底 HTTPDNS 纯 IP 请求） ===
 IP-CIDR,180.184.0.0/15,no-resolve

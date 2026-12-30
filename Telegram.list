@@ -1,7 +1,7 @@
 # 名称：Telegram 全系精准分流规则（Telegram）
 # 说明：
 #   1. 完整覆盖 Telegram 官方主域、短链、网页版、媒体 CDN、Telegraph、MiniApp、Fragment 及 TON 钱包生态；
-#   2. 覆盖 Swiftgram / iMe / Nicegram 第三方客户端全后缀（已将原规则单域名升级为完整后缀，不含已弃用客户端）；
+#   2. 覆盖 Swiftgram / iMe / Nicegram / Turrit 第三方客户端全后缀（已将原规则单域名升级为完整后缀）；
 #   3. 补全全部 Telegram 官方 IPv4 / IPv6 网段与 5 大官方 ASN（全部附带 no-resolve，零多余 DNS 解析，原生适配双栈 IPv6）；
 #   4. 与「Telegram重定向V1（[Plugin]）」完全解耦、零冲突。
 # 仓库：https://github.com/WansenSpace/loon-list
@@ -38,6 +38,7 @@ DOMAIN-SUFFIX,toncenter.com
 # === 2. 第三方主流客户端（全后缀覆盖） ===
 DOMAIN-SUFFIX,swiftgram.app
 DOMAIN-SUFFIX,imem.app
+DOMAIN-SUFFIX,iturrit.com
 DOMAIN-KEYWORD,nicegram
 
 # === 3. Telegram 官方 IPv4 网段（no-resolve） ===

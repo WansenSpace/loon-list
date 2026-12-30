@@ -1,0 +1,65 @@
+# 名称：TikTok 与字节海外生态纯净分流规则（TikTok）
+# 说明：替代第三方 TikTok.lsr，严格与 Douyin.list 物理隔离零串台（剔除纯国内 snssdk.com 及无关 trae.ai / marscode.com）
+# 备注：tiktok-minis.us / tiktok-minis.com 小游戏偷跑由专用插件统一在 [Rule] 层高优拦截，本规则集不单独放行
+# 仓库：https://github.com/WansenSpace/loon-list
+# 用法：在 Loon 分流规则中引用本文件，策略选择 Tiktok
+
+# === 1. TikTok 核心主域 / API / CDN / 直播 / 商城 / 音乐 ===
+DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokv.eu
+DOMAIN-SUFFIX,tiktokw.us
+DOMAIN-SUFFIX,tiktokw.eu
+DOMAIN-SUFFIX,tiktokcdn.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
+DOMAIN-SUFFIX,tiktokcdn-eu.com
+DOMAIN-SUFFIX,tiktokcdn-uk.com
+DOMAIN-SUFFIX,tiktokcdn-in.com
+DOMAIN-SUFFIX,tiktokrow-cdn.com
+DOMAIN-SUFFIX,tiktokglobalshopv.com
+DOMAIN-SUFFIX,tiktokshop.com
+DOMAIN-SUFFIX,tiktokmusic.app
+DOMAIN-SUFFIX,tik-tokapi.com
+DOMAIN-SUFFIX,tiktokd.net
+DOMAIN-SUFFIX,tiktokd.org
+DOMAIN-SUFFIX,ttwstatic.com
+DOMAIN-SUFFIX,ttwebview.com
+DOMAIN-SUFFIX,ttlivecdn.com
+DOMAIN-SUFFIX,ttoversea.net
+DOMAIN,p16-tiktokcdn-com.akamaized.net
+DOMAIN-KEYWORD,tiktok
+
+# === 2. 字节海外基础设施 / 海外 CDN / 特效与调度 ===
+DOMAIN-SUFFIX,byteoversea.com
+DOMAIN-SUFFIX,byteoversea.net
+DOMAIN-SUFFIX,bytedapm.com
+DOMAIN-SUFFIX,bytegecko-i18n.com
+DOMAIN-SUFFIX,byteintl.com
+DOMAIN-SUFFIX,byteintlapi.com
+DOMAIN-SUFFIX,byteintlstatic.com
+DOMAIN-SUFFIX,byteicdn.com
+DOMAIN-SUFFIX,byteglb.com
+DOMAIN-SUFFIX,bytefcdn-oversea.com
+DOMAIN-SUFFIX,bytefcdn-ttpeu.com
+DOMAIN-SUFFIX,bytedance-intl.com
+DOMAIN-SUFFIX,byteeffecttos-g.com
+DOMAIN-SUFFIX,pitaya-clientai.com
+DOMAIN-SUFFIX,ibytedtos.com
+DOMAIN-SUFFIX,ibyteimg.com
+DOMAIN-SUFFIX,ipstatp.com
+DOMAIN-SUFFIX,isnssdk.com
+DOMAIN-SUFFIX,sgsnssdk.com
+DOMAIN-SUFFIX,sgpstatp.com
+
+# === 3. Musical.ly 与 CapCut 海外生态 ===
+DOMAIN-SUFFIX,muscdn.com
+DOMAIN-SUFFIX,muscdn.us
+DOMAIN-SUFFIX,musical.ly
+DOMAIN-SUFFIX,capcut.com
+DOMAIN-SUFFIX,capcutapi.com
+DOMAIN-SUFFIX,capcutapi.us
+DOMAIN-SUFFIX,capcutstatic.com
+
+# === 4. 客户端标识 ===
+USER-AGENT,TikTok*
