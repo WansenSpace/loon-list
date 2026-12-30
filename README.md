@@ -32,6 +32,6 @@ https://raw.githubusercontent.com/WansenSpace/loon-list/main/<文件名>
 ```
 （如 `Apple Siri.list` 需 URL 编码为 `Apple%20Siri.list`。）
 
-## ChinaMax 自动保鲜同步
+## ChinaMax 保鲜同步
 
-可通过仓库内 `.github/workflows/sync-chinamax.yml`（每周日自动执行 + 手动触发）从 `blackmatrix7/ios_rule_script` 自动合并更新 `ChinaMax.list`。
+仓库内置一键同步脚本 `scripts/sync_chinamax.mjs`（随时运行 `node scripts/sync_chinamax.mjs` 即可秒级从 `blackmatrix7/ios_rule_script` 合并最新 12.3 万+ 条 `ChinaMax.list` 并推送；如需云端全自动周更，可在 GitHub 网页端手动添加定时 Workflow）。
