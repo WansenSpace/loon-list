@@ -1,0 +1,8 @@
+# Wansen.list - 自有域名精准分流规则（可在 Loon「分流 → 远程规则 → Wansen.list」随时一键切换地区策略）
+# 维护者：WansenSpace
+# 更新日期：2026-12-30
+# 推荐默认策略：新加坡自动策略（避开电信直连 CF 绕欧洲 1.2~1.5s 及 Final 绕美国 9s 转圈；随时可手动切换香港/日本/美国/直连）
+# 防冲突边界：不包含 img.wansen.cc.cd（由高优先级插件「cnBeta 图片修复V1.0」独立管理，零冲突）
+
+DOMAIN,m.wansen.cc.cd
+DOMAIN,r2.wansen.cc.cd

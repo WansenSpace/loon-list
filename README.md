@@ -65,6 +65,15 @@
   https://raw.githubusercontent.com/WansenSpace/loon-list/main/Apple%20Siri.list
   ```
 
+### 自有域名精准分流规则（`Wansen.list`）
+
+- **作用**：统一管理自有 Cloudflare 域名（`m.wansen.cc.cd`、`r2.wansen.cc.cd`），告别 `Final` 兜底策略绕美国中转 9s 转圈与电信直连 CF 绕欧洲 1.2~1.5s 丢包；用户可在 Loon「分流 → 远程规则 → `Wansen.list`」随时一键自由切换策略（默认推荐 `新加坡自动策略`，可随时切香港/日本/美国/直连）。
+- **防冲突边界**：不包含 `img.wansen.cc.cd`（由高优先级插件 `cnBeta 图片修复V1.0` 独立管理，零冲突）。
+- **规则订阅链接（Raw，推荐策略 `新加坡自动策略`，排 `ChinaMax.lsr` 之前）**：
+  ```
+  https://raw.githubusercontent.com/WansenSpace/loon-list/main/Wansen.list
+  ```
+
 ### 中国大陆 GeoIP 兜底直连规则（`GeoIP_CN.list`）
 
 - **作用**：替代 Loon 本地 `[Rule]` 中的 `GEOIP,CN,DIRECT`。将其置于 `[Remote Rule]` 最末位（`ChinaMax.lsr` 之后、`FINAL` 之前）并指向 `DIRECT`，既避免本地 `GEOIP,CN` 压死所有插件的国内 IP（HTTPDNS）与国内 QUIC 拦截规则，又完整保留 App Store 等国内 CDN 域名满速直连。
