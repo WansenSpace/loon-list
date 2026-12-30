@@ -1,0 +1,48 @@
+# 名称：主流 AI 服务精准分流规则（AI）
+# 维护者：WansenSpace（覆盖 OpenAI/ChatGPT/Sora、Anthropic/Claude、Perplexity、Cursor、Windsurf、Manus、Midjourney、Poe、Groq、Mistral、HuggingFace、OpenRouter 等）
+# 防冲突边界：x.ai / grok.com 归属上方 Twitter.lsr；Google 主域归属上方 Google.list；本列表默认绑定 MainProxy，与 Apple Siri.list 同策略零冲突
+# 更新日期：2026-12-30
+# 用法：策略选择 MainProxy，排在 Google.list 之后、ChinaMax.lsr 之前
+
+# === OpenAI / ChatGPT / Sora ===
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,identrust.com
+# === Anthropic / Claude ===
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+# === Perplexity / Cursor / Windsurf / Codeium / Manus ===
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manus.app
+# === Midjourney / Poe / Groq / Mistral / Cohere / HuggingFace / OpenRouter ===
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,mistral.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,cohere.ai
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,character.ai
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,dify.ai
+# === Google AI Studio / NotebookLM（补充非 google.com 主域） ===
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,deepmind.google

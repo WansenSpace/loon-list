@@ -1,0 +1,23 @@
+# 名称：GitHub 全系高速分流规则（GitHub）
+# 维护者：WansenSpace（加速 Loon 拉取自研插件/规则 Raw 与 GitHub 网页访问，避免落入 Final 兜底绕美转圈）
+# 更新日期：2026-12-30
+# 用法：策略推荐新加坡自动策略（可随时一键切香港/日本/美国），排在 Microsoft.lsr 之前
+
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,github.blog
+DOMAIN-SUFFIX,github.community
+DOMAIN-SUFFIX,github.net
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,githubstatus.com
+DOMAIN-SUFFIX,githubnext.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,git.io
+DOMAIN-SUFFIX,dependabot.com
+DOMAIN-SUFFIX,thegithubshop.com
+DOMAIN,github-cloud.s3.amazonaws.com
+DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com
+DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
